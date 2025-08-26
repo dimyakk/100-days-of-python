@@ -1,6 +1,6 @@
-# Stock Alert: Apple (AAPL)
+# Stock Alert: TESLA (TSLA)
 
-Script en Python que monitorea el precio diario de AAPL (Apple) usando Alpha Vantage. Si la variación diaria supera un umbral (ej. 1%), obtiene titulares recientes sobre la compañía desde NewsAPI y envía un SMS con Twilio.
+Script en Python que monitorea el precio diario de TSLA (Tesla) usando Alpha Vantage. Si la variación diaria supera un umbral (ej. 1%), obtiene titulares recientes sobre la compañía desde GNewsAPI y envía un SMS con Twilio.
 
 - Estado: En desarrollo
 - Tipo: Script CLI
@@ -8,9 +8,9 @@ Script en Python que monitorea el precio diario de AAPL (Apple) usando Alpha Van
 
 ## Características
 
-- Obtiene los precios diarios de AAPL desde Alpha Vantage (Time Series Daily).
+- Obtiene los precios diarios de TSLA desde Alpha Vantage (Time Series Daily).
 - Calcula la variación porcentual entre dos cierres recientes.
-- Si supera el umbral, consulta las últimas noticias de Apple en NewsAPI.
+- Si supera el umbral, consulta las últimas noticias de Tesla en GNewsAPI.
 - Envía un resumen por SMS utilizando Twilio.
 
 ## Requisitos
@@ -18,7 +18,7 @@ Script en Python que monitorea el precio diario de AAPL (Apple) usando Alpha Van
 - Python 3.12.5
 - Cuenta y API Key de:
   - Alpha Vantage
-  - NewsAPI
+  - GNewsAPI
   - Twilio (con un número habilitado para enviar SMS)
 
 ## Variables de entorno
@@ -26,7 +26,7 @@ Script en Python que monitorea el precio diario de AAPL (Apple) usando Alpha Van
 Configura las siguientes variables de entorno antes de ejecutar:
 
 - ALPHAVANTAGE_API_KEY: API key de Alpha Vantage
-- NEWS_API_KEY: API key de NewsAPI
+- GNEWS_API_KEY: API key de GNewsAPI
 - ACCOUNT_SID_TW: Twilio Account SID
 - AUTH_TOKEN_TW: Twilio Auth Token
 - NUMBERS_TW: Número de Twilio (formato E.164, por ejemplo +15551234567)
@@ -46,12 +46,12 @@ Notas:
 - El script compara variación diaria y, si supera un umbral (p. ej., 1%), obtiene hasta 3 titulares y los envía por SMS.
 - Asegúrate de tener saldo/creditos y un número verificado/activo en Twilio.
 - Ten en cuenta los límites de uso (rate limits) de Alpha Vantage y NewsAPI.
-
+- En el programa esta configurado para que cada mensaje no supere los 150 caracteres, ya que este es el limite de los mensajes de prueba en Twilio.
 ## Configuración
 
 Valores por defecto importantes:
-- Símbolo (ticker): AAPL
-- Nombre de la compañía: Apple
+- Símbolo (ticker): TSLA (puedes usar cualquier ticker/compañía.)
+- Nombre de la compañía: Tesla
 - Umbral de alerta: 1% (puedes ajustarlo en el código si lo deseas)
 
 ## Solución de problemas
