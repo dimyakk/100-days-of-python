@@ -2,12 +2,12 @@ import os
 import requests
 from twilio.rest import Client
 
-TICKER = "AAPL"
-COMPANY_NAME = "Apple"
+TICKER = "TSLA"
+COMPANY_NAME = "Tesla"
 ALPHA_API_KEY = os.getenv("ALPHAVANTAGE_API_KEY")
-NEWS_API_KEY = os.getenv("NEWS_API_KEY")
+GNEWS_API_KEY = os.getenv("GNEWS_API_KEY")
 ALPHA_ENDPOINT = "https://www.alphavantage.co/query"
-NEWS_ENDPOINT = "https://www.newsapi.org/v2/everything"
+NEWS_ENDPOINT = "https://gnews.io/api/v4/search"
 TWILIO_SID = os.getenv("ACCOUNT_SID_TW")
 TWILIO_AUTH_TOKEN = os.getenv("AUTH_TOKEN_TW")
 TWILIO_NUMBER = os.getenv("NUMBERS_TW")
@@ -19,7 +19,6 @@ parameters = {
     "symbol": TICKER,
     "apikey": ALPHA_API_KEY,
 }
-
 
 #Response de Alpha
 response = requests.get(ALPHA_ENDPOINT,params=parameters)
@@ -41,23 +40,26 @@ if percentage > 1:
 
     # Parámetros para News
     params = {
-        "apiKey": NEWS_API_KEY,
+        "apikey": GNEWS_API_KEY,
         "q": COMPANY_NAME,
+        "language": "en",
+        "country": "us",
     }
 
     news_response = requests.get(NEWS_ENDPOINT, params=params)
     news_response.raise_for_status()
-    apple_news = news_response.json()["articles"]
-    three_articles = apple_news[:3]
+    ticker_news = news_response.json()["articles"]
+    three_articles = ticker_news[:3]
 
     formatted_articles = [(f"{TICKER}: {up_or_down}{percentage} \n"
-                           f"Headline:{three_articles['title']} \n"
-                           f"Description:{three_articles['description']}")
-                           for articles in three_articles]
+                           f"Headline:{article['title']} \n"
+                           f"Description:{article['description']}")
+                           for article in three_articles]
 
     client = Client(TWILIO_SID, TWILIO_AUTH_TOKEN)
     for article in formatted_articles:
+
         message = client.messages.create(
-            body = article,
+            body = article[:150],
             from_ = TWILIO_NUMBER,
-            to = TWILIO_NUMBER)
+            to = MY_NUMBER)
