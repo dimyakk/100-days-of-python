@@ -1,0 +1,14 @@
+2025/10/14-19:35:39.044 46c8 Reusing MANIFEST C:\Users\Joaquin\PycharmProjects\Web Scrapping\Twitter Bot\chrome_profile_xbot\Default\WebStorage\4\IndexedDB\indexeddb.leveldb/MANIFEST-000001
+2025/10/14-19:35:39.045 46c8 Recovering log #6
+2025/10/14-19:35:39.046 46c8 Reusing old log C:\Users\Joaquin\PycharmProjects\Web Scrapping\Twitter Bot\chrome_profile_xbot\Default\WebStorage\4\IndexedDB\indexeddb.leveldb/000006.log 
+2025/10/14-19:35:39.070 2984 Manual compaction at level-0 from '\x00\x04\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x05\x00\x00\x00' @ 0 : 0; will stop at (end)
+2025/10/14-19:36:07.943 46c8 Level-0 table #10: started
+2025/10/14-19:36:07.948 46c8 Level-0 table #10: 1759 bytes OK
+2025/10/14-19:36:07.955 46c8 Delete type=0 #6
+2025/10/14-19:36:07.957 46c8 Manual compaction at level-0 from '\x00\x05\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x06\x00\x00\x00' @ 0 : 0; will stop at '\x00\x05\x00\x00\x05' @ 237 : 1
+2025/10/14-19:36:07.957 46c8 Compacting 1@0 + 1@1 files
+2025/10/14-19:36:07.962 46c8 Generated table #11@0: 51 keys, 1057 bytes
+2025/10/14-19:36:07.962 46c8 Compacted 1@0 + 1@1 files => 1057 bytes
+2025/10/14-19:36:07.966 46c8 compacted to: files[ 0 1 1 0 0 0 0 ]
+2025/10/14-19:36:07.968 46c8 Delete type=2 #10
+2025/10/14-19:36:07.969 46c8 Manual compaction at level-0 from '\x00\x05\x00\x00\x05' @ 237 : 1 .. '\x00\x06\x00\x00\x00' @ 0 : 0; will stop at (end)
